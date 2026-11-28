@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زیاد مارکێت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm neighbourhood shop, friendly, very simple steps
+   IDEA: an order slip handed over the counter under a striped awning
+   PICTURE: the round awning-and-basket logo, then the slip itself
+   COLOUR and TYPE: market green field, cream paper, orange accent; Vazirmatn
+   LAYOUT: one column: logo band with hours, order slip, rating card */
+:root{color-scheme:light dark;
+--bg:light-dark(#1d6b3f,#0f3a22);--paper:light-dark(#fffaf0,#16241b);--ink:light-dark(#1c2a21,#eef3ea);
+--soft:light-dark(#5d6b61,#a9b8ad);--line:light-dark(#e6dcc6,#2c3d31);--or:#f39a2b;--orD:light-dark(#b85f00,#ffb658);
+--gr:light-dark(#1d6b3f,#7fd3a0);--field:light-dark(#fff,#0f1a13);--chip:light-dark(#eef6ef,#1d3326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Vazirmatn,"Noto Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.top{padding:26px 16px 72px;text-align:center;color:#fff;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 34px,transparent 34px 68px),var(--bg)}
+.logo{width:120px;height:120px;display:block;margin:0 auto 8px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.28))}
+h1{font-size:42px;line-height:1.1;margin:0;font-weight:800}
+.sub{margin:8px auto 0;max-width:30em;font-size:17px;opacity:.95}
+.hours{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;align-items:center;margin-top:14px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 16px;font-size:15.5px}
+.hours .t{direction:ltr;unicode-bidi:isolate;font-weight:700;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa;display:inline-block}
+.open .dot{background:#5df08f;box-shadow:0 0 0 4px rgba(93,240,143,.25)}.shut .dot{background:#ff8a70}
+.badge{font-weight:700}
+.wrap{max-width:620px;margin:-50px auto 0;padding:0 14px 40px}
+.card{background:var(--paper);border-radius:18px;padding:22px 18px 24px;box-shadow:0 18px 40px rgba(0,0,0,.22);position:relative;margin-bottom:18px}
+.card.slip:before{content:"";position:absolute;inset:0 0 auto;height:8px;border-radius:18px 18px 0 0;background:repeating-linear-gradient(90deg,var(--or) 0 22px,#fff6 22px 30px)}
+h2{font-size:22px;margin:4px 0 12px;line-height:1.3}
+.step{display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px;margin:20px 0 8px}
+.step i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--gr);color:var(--paper);display:grid;place-items:center;font-size:15px}
+.step small{font-weight:400;color:var(--soft);font-size:14.5px}
+.tips{margin-bottom:12px!important;background:light-dark(#fff1dc,#2a2214);border-radius:12px;padding:12px 14px;margin:0 0 6px;font-size:15.5px}
+.tips b{color:var(--orD)}
+.tips ul{margin:6px 0 4px;padding:0 20px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{font:inherit;font-size:15px;min-height:42px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.chips button:active{transform:scale(.96)}
+.hint{font-size:14px;color:var(--soft);margin:0 0 8px}
+textarea,input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px}
+textarea{min-height:180px;resize:vertical;line-height:1.85}
+textarea:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px;border-color:var(--or)}
+.lbl{display:block;font-size:15px;color:var(--soft);margin:12px 0 6px}
+button.gps{font:inherit;font-weight:700;width:100%;min-height:52px;margin-top:10px;padding:8px 16px;border-radius:12px;border:2px dashed var(--gr);background:transparent;color:var(--gr);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center}
+button.gps svg{width:22px;height:22px;flex:none}
+button.gps.done{border-style:solid;background:var(--chip)}
+.st{font-size:14.5px;color:var(--soft);margin:6px 2px 0;min-height:1em}
+.err{color:#d23b2a;font-size:15px;font-weight:700;margin-top:14px;display:none}
+.send{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:22px;min-height:60px;border-radius:14px;background:#25d366;color:#08311a;text-decoration:none;font-weight:800;font-size:19px;box-shadow:0 8px 18px rgba(37,211,102,.35);border:0;width:100%;cursor:pointer;font-family:inherit}
+.send svg{width:26px;height:26px;flex:none}
+.send.off{background:light-dark(#d9d4c8,#2e3a31);color:var(--soft);box-shadow:none;pointer-events:none}
+.closed{display:none;background:light-dark(#fde8e3,#3a1f1a);color:light-dark(#8a2a17,#ffb3a3);border-radius:12px;padding:12px 14px;margin-top:16px;font-weight:600;font-size:15.5px}
+.after{font-size:14.5px;color:var(--soft);margin:10px 2px 0;text-align:center}
+.stars{display:flex;justify-content:center;gap:6px;direction:ltr;margin:6px 0 4px}
+.stars button{background:none;border:0;padding:4px;cursor:pointer;width:52px;height:52px}
+.stars svg{width:44px;height:44px;fill:light-dark(#e3dccb,#33433a);transition:fill .15s}
+.stars button.on svg{fill:var(--or)}
+.rtxt{text-align:center;font-weight:700;color:var(--orD);min-height:1.6em}
+.send.rate{background:var(--or);color:#3a2100;box-shadow:0 8px 18px rgba(243,154,43,.35)}
+.foot{text-align:center;color:#fff;margin-top:6px;font-size:15px}
+.foot .n{direction:ltr;unicode-bidi:isolate;font-weight:800;font-size:20px;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.card{animation:up .5s ease-out}@keyframes up{from{transform:translateY(16px);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="top">
+<svg viewBox="0 0 200 200" class="logo" role="img" aria-label="لۆگۆیا زیاد مارکێت">
+<defs>
+ <clipPath id="c"><circle cx="100" cy="100" r="88"/></clipPath>
+ <radialGradient id="g" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#2a8a52"/><stop offset="1" stop-color="#17573a"/></radialGradient>
+ <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3e6c8"/></linearGradient>
+</defs>
+<circle cx="100" cy="100" r="98" fill="#f39a2b"/>
+<circle cx="100" cy="100" r="92" fill="#fffaf0"/>
+<circle cx="100" cy="100" r="88" fill="url(#g)"/>
+<g clip-path="url(#c)">
+ <rect x="0" y="0" width="200" height="58" fill="#fffaf0"/>
+ <g fill="#f39a2b"><rect x="12" y="0" width="22" height="58"/><rect x="56" y="0" width="22" height="58"/><rect x="100" y="0" width="22" height="58"/><rect x="144" y="0" width="22" height="58"/></g>
+ <g fill="#fffaf0"><circle cx="1" cy="58" r="11"/><circle cx="89" cy="58" r="11"/><circle cx="177" cy="58" r="11"/></g>
+ <g fill="#f39a2b"><circle cx="23" cy="58" r="11"/><circle cx="67" cy="58" r="11"/><circle cx="111" cy="58" r="11"/><circle cx="155" cy="58" r="11"/></g>
+ <g fill="#fffaf0"><circle cx="45" cy="58" r="11"/><circle cx="133" cy="58" r="11"/><circle cx="199" cy="58" r="11"/></g>
+ <rect x="0" y="69" width="200" height="4" fill="#0f4128" opacity=".35"/>
+</g>
+<path d="M62 118c0-34 76-34 76 0" fill="none" stroke="#fffaf0" stroke-width="8" stroke-linecap="round"/>
+<circle cx="84" cy="108" r="15" fill="#f39a2b"/><path d="M84 93c2-5 7-7 11-6-2 4-6 6-11 6z" fill="#7fd3a0"/>
+<circle cx="116" cy="106" r="14" fill="#e8563a"/><path d="M116 92c1-4 0-7-2-9" stroke="#0f4128" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M98 112c-6-14 2-24 10-26 2 10-2 20-10 26z" fill="#7fd3a0"/>
+<path d="M50 114h100l-11 50a9 9 0 0 1-9 7H70a9 9 0 0 1-9-7z" fill="url(#b)"/>
+<path d="M50 114h100l-2 9H52z" fill="#f39a2b"/>
+<path d="M80 129h41v8l-27 21h27v8H79v-8l27-21H80z" fill="#1d6b3f" stroke="#1d6b3f" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+
+<h1>زیاد مارکێت</h1>
+<p class="sub">داخوازیا خۆ بنڤیسن، ئەم دێ گەهینینە بەر دەرگەهێ هەوە.</p>
+<div class="hours" id="hours"><span class="dot"></span><span class="badge" id="badge">دەمێ وەرگرتنا داخوازیان</span><span>دەمێ وەرگرتنا داخوازیا ژ <span class="t">3:00</span> نیڤرۆ هتا <span class="t">12:00</span> ب شەڤ</span></div>
+</header>
+
+<main class="wrap">
+<form class="card slip" id="f" novalidate>
+<h2>داخوازیا هەوە</h2>
+
+<div class="step"><i>1</i>ئەو تشتێن هەوە دڤێن بنڤیسن</div>
+<div class="tips">
+ <b>تکایە هەمی هویرکاریان بنڤیسن:</b>
+ <ul>
+  <li>ناڤێ تشتی و جۆرێ وی (مارکە)</li>
+  <li>قەبارە یان کێش، وەک 1 کیلۆ، 2 لیتر، بچویک یان مەزن</li>
+  <li>چەند دانە دڤێن</li>
+ </ul>
+ ئەگەر تشتەک ل دەڤ مە نەبیت، دێ ب زوویی ئاگەهداری هەوە کەین.
+</div>
+<textarea id="order" aria-label="ئەو تشتێن هەوە دڤێن" placeholder="نموونە:
+2 شیر، 1 لیتر
+1 کیلۆ شەکر
+10 نانێن سەموونی
+2 پێپسی، 2.5 لیتر"></textarea>
+
+<div class="step"><i>2</i>ناڤ و جهێ هەوە</div>
+<label class="lbl" for="name">ناڤێ هەوە</label>
+<input id="name" autocomplete="name" placeholder="نموونە: ئەحمەد">
+<label class="lbl">جهێ هەوە <small>(دوگمەیێ بدەن و رێکێ بدەنە مۆبایلێ)</small></label>
+<button type="button" class="gps" id="gps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="gpsT">جهێ خۆ بنێرن (GPS)</span></button>
+<p class="st" id="st"></p>
+<label class="lbl" for="note">تێبینی <small>(ئەگەر هەبیت)</small></label>
+<input id="note" placeholder="نموونە: پشتی دەمژمێر 6 بینن">
+
+<div class="step"><i>3</i>ناردن</div>
+<p class="err" id="err"></p>
+<p class="closed" id="closed">نوکە دەمێ وەرگرتنا داخوازیان نینە. هوین دشێن ژ <span class="t">3:00</span> نیڤرۆ هتا <span class="t">12:00</span> ب شەڤ داخوازیا خۆ بنێرن. ئەوا هەوە نڤیسی دێ مینیت.</p>
+<a class="send" id="send" href="https://wa.me/9647507944202" target="_blank" rel="noopener">
+ <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
+ داخوازیێ ب واتسئاپێ بنێرن
+</a>
+<p class="after">دێ واتسئاپ ڤەبیت و داخوازیا هەوە دێ یا ئامادە بیت، تنێ دوگمەیا Send بدەن.</p>
+</form>
+
+<section class="card" aria-labelledby="rt">
+<h2 id="rt">خزمەتگوزاریا مە چەوا بوو؟</h2>
+<p class="hint" style="text-align:center">ب ستێران هەلسەنگاندنا خۆ بدەنە مە، دیتنا هەوە بۆ مە گرنگە.</p>
+<div class="stars" id="stars"></div>
+<div class="rtxt" id="rtxt"></div>
+<label class="lbl" for="rnote">تێبینیا هەوە <small>(ئەگەر هەبیت)</small></label>
+<input id="rnote" placeholder="نموونە: گەهاندن یا زوی بوو، سوپاس">
+<p class="err" id="rerr"></p>
+<a class="send rate" id="rsend" href="https://wa.me/9647507944202" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg> هەلسەنگاندنێ بنێرن</a>
+</section>
+
+<div class="foot">زیاد مارکێت · واتسئاپ و تەلەفۆن<br><span class="n">0750 794 4202</span></div>
+</main>
+
+<script>
+{
+const WA='9647507944202', OPEN=15; // 3 PM to midnight, Duhok time
+const $=id=>document.getElementById(id);
+const ids=['order','name','note'];
+let loc='', stars=0, gpsFail=false;
+try{const d=JSON.parse(localStorage.getItem('ziad-draft')||'{}');ids.forEach(k=>{if(d[k])$(k).value=d[k]})}catch(e){}
+const save=()=>{try{const d={};ids.forEach(k=>d[k]=$(k).value);localStorage.setItem('ziad-draft',JSON.stringify(d))}catch(e){}};
+const isOpen=()=>{const h=new Date(Date.now()+3*3600e3).getUTCHours();return h>=OPEN};
+const v=k=>$(k).value.trim();
+const msg=()=>{
+ let t='🛒 داخوازیەکا نوو - زیاد مارکێت\n\n';
+ t+='ناڤ: '+(v('name')||'-')+'\n';
+ t+='جه ل سەر نەخشەیێ: '+(loc||'دێ د واتسئاپێ دا هێتە نێرین')+'\n';
+ t+='\nتشتێن دڤێن:\n'+v('order').split('\n').map(s=>s.trim()).filter(Boolean).map(s=>'• '+s).join('\n');
+ if(v('note'))t+='\n\nتێبینی: '+v('note');
+ return t;
+};
+const upd=()=>{$('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg())};
+const hours=()=>{const o=isOpen();
+ $('hours').className='hours '+(o?'open':'shut');
+ $('badge').textContent=o?'نوکە داخوازی دهێنە وەرگرتن':'نوکە داخوازی ناهێنە وەرگرتن';
+ $('send').classList.toggle('off',!o);$('closed').style.display=o?'none':'block'};
+ids.forEach(k=>$(k).addEventListener('input',()=>{save();upd();$('err').style.display='none'}));
+$('send').addEventListener('click',e=>{
+ if(!isOpen()){e.preventDefault();hours();return}
+ const miss=[];
+ if(!v('order'))miss.push('ئەو تشتێن هەوە دڤێن');
+ if(!v('name'))miss.push('ناڤێ هەوە');
+ if(!loc&&!gpsFail)miss.push('جهێ هەوە (دوگمەیا GPS)');
+ if(miss.length){e.preventDefault();$('err').textContent='تکایە ڤان پڕ بکەن: '+miss.join('، ');$('err').style.display='block';return}
+ upd();
+});
+$('gps').addEventListener('click',()=>{
+ const st=$('st');
+ if(!navigator.geolocation){st.textContent='ئەڤ مۆبایلە GPS پشتگیری ناکەت. پشتی ناردنێ، د واتسئاپێ دا ل 📎 بدەن و Location بنێرن.';gpsFail=true;upd();return}
+ st.textContent='چاڤەڕێ بن...';
+ try{navigator.geolocation.getCurrentPosition(p=>{
+  loc='https://maps.google.com/?q='+p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);
+  $('gps').classList.add('done');$('gpsT').textContent='✓ جهێ هەوە هاتە وەرگرتن';st.textContent='';$('err').style.display='none';upd();
+ },()=>{gpsFail=true;upd();st.textContent='جه نەهاتە وەرگرتن. تکایە GPS یا مۆبایلێ ڤەکەن و دووبارە تاقی بکەن، یان پشتی ناردنێ د واتسئاپێ دا ل 📎 بدەن و Location بنێرن.'},{enableHighAccuracy:true,timeout:12000})}
+ catch(e){gpsFail=true;upd();st.textContent='جه نەهاتە وەرگرتن. پشتی ناردنێ د واتسئاپێ دا ل 📎 بدەن و Location بنێرن.'}
+});
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+const WORDS=['','گەلەک خراب','خراب','باشە','گەلەک باشە','نایابە'];
+$('stars').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-i="${i}" aria-label="${i} ستێر">${STAR}</button>`).join('');
+const rupd=()=>{
+ [...$('stars').children].forEach(b=>b.classList.toggle('on',+b.dataset.i<=stars));
+ $('rtxt').textContent=stars?WORDS[stars]+' ('+stars+'/5)':'';
+ let t='⭐ هەلسەنگاندن بۆ زیاد مارکێت\n\n'+'★'.repeat(stars)+'☆'.repeat(5-stars)+'  ('+stars+'/5) '+WORDS[stars];
+ if(v('name'))t+='\nناڤ: '+v('name');
+ if(v('rnote'))t+='\nتێبینی: '+v('rnote');
+ $('rsend').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t)};
+$('stars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stars=+b.dataset.i;$('rerr').style.display='none';rupd()});
+$('rnote').addEventListener('input',rupd);
+$('rsend').addEventListener('click',e=>{if(!stars){e.preventDefault();$('rerr').textContent='تکایە ستێرەکێ هەلبژێرن.';$('rerr').style.display='block'}else rupd()});
+hours();upd();rupd();setInterval(hours,60000);
+}
+</script>
+</body>
+</html>
